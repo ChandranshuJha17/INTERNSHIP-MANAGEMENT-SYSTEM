@@ -6,11 +6,11 @@ function Login() {
 
       <div className="bg-white w-[420px] rounded-2xl shadow-2xl p-8">
 
-        <img
-          src="/images/drdo logo.png"
-          alt="drdo logo"
-          className="w-24 h-24 object-contain mx-auto mb-4"
-        />
+       <img
+  src="/images/drdo-logo.png"
+  alt="DRDO Logo"
+  className="w-20 h-20 object-contain mb-3"
+/>
 
         <h1 className="text-3xl font-bold text-center text-blue-700">
           DRDO
