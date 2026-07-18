@@ -8,7 +8,10 @@ import {
   FaTimesCircle,
   FaUsers,
   FaClipboardList,
+  FaTable,
 } from "react-icons/fa";
+
+import { Link } from "react-router-dom";
 
 function HRDashboard() {
   return (
@@ -28,56 +31,97 @@ function HRDashboard() {
 
           <h1 className="text-3xl font-bold">DRDO</h1>
 
-          <p className="text-blue-200">
-            HR Portal
-          </p>
+          <p className="text-blue-200">HR Portal</p>
 
         </div>
 
         {/* Menu */}
-        <nav className="mt-4">
+        {/* Menu */}
+<nav className="mt-4">
+  <ul>
 
-          <ul>
+    <li className="hover:bg-blue-800 transition">
+      <Link
+        to="/hr"
+        className="flex items-center gap-3 px-6 py-4 w-full bg-blue-700"
+      >
+        <FaHome />
+        Dashboard
+      </Link>
+    </li>
 
-            <li className="flex items-center gap-3 px-6 py-4 bg-blue-700 hover:bg-blue-800 cursor-pointer transition">
-              <FaHome />
-              Dashboard
-            </li>
+    <li className="hover:bg-blue-800 transition">
+      <Link
+        to="/interns"
+        className="flex items-center gap-3 px-6 py-4 w-full"
+      >
+        <FaTable />
+        Intern List
+      </Link>
+    </li>
 
-            <li className="flex items-center gap-3 px-6 py-4 hover:bg-blue-800 cursor-pointer transition">
-              <FaUserPlus />
-              Add Intern
-            </li>
+    <li className="hover:bg-blue-800 transition">
+      <Link
+        to="/add-intern"
+        className="flex items-center gap-3 px-6 py-4 w-full"
+      >
+        <FaUserPlus />
+        Add Intern
+      </Link>
+    </li>
 
-            <li className="flex items-center gap-3 px-6 py-4 hover:bg-blue-800 cursor-pointer transition">
-              <FaUserTie />
-              Assign Mentor
-            </li>
+    <li className="hover:bg-blue-800 transition">
+      <Link
+        to="/assign-mentor"
+        className="flex items-center gap-3 px-6 py-4 w-full"
+      >
+        <FaUserTie />
+        Assign Mentor
+      </Link>
+    </li>
 
-            <li className="flex items-center gap-3 px-6 py-4 hover:bg-blue-800 cursor-pointer transition">
-              <FaSpinner />
-              Ongoing
-            </li>
+    <li className="hover:bg-blue-800 transition">
+      <Link
+        to="/ongoing"
+        className="flex items-center gap-3 px-6 py-4 w-full"
+      >
+        <FaSpinner />
+        Ongoing
+      </Link>
+    </li>
 
-            <li className="flex items-center gap-3 px-6 py-4 hover:bg-blue-800 cursor-pointer transition">
-              <FaCheckCircle />
-              Completed
-            </li>
+    <li className="hover:bg-blue-800 transition">
+      <Link
+        to="/completed"
+        className="flex items-center gap-3 px-6 py-4 w-full"
+      >
+        <FaCheckCircle />
+        Completed
+      </Link>
+    </li>
 
-            <li className="flex items-center gap-3 px-6 py-4 hover:bg-blue-800 cursor-pointer transition">
-              <FaCertificate />
-              Certificates
-            </li>
+    <li className="hover:bg-blue-800 transition">
+      <Link
+        to="/certificates"
+        className="flex items-center gap-3 px-6 py-4 w-full"
+      >
+        <FaCertificate />
+        Certificates
+      </Link>
+    </li>
 
-            <li className="flex items-center gap-3 px-6 py-4 hover:bg-blue-800 cursor-pointer transition">
-              <FaTimesCircle />
-              Rejected
-            </li>
+    <li className="hover:bg-blue-800 transition">
+      <Link
+        to="/rejected"
+        className="flex items-center gap-3 px-6 py-4 w-full"
+      >
+        <FaTimesCircle />
+        Rejected
+      </Link>
+    </li>
 
-          </ul>
-
-        </nav>
-
+  </ul>
+</nav>
       </aside>
 
       {/* Main */}
@@ -99,10 +143,6 @@ function HRDashboard() {
           </div>
 
           <div className="flex items-center gap-6">
-
-            <span className="text-2xl cursor-pointer">
-              
-            </span>
 
             <div className="flex items-center gap-3">
 
@@ -133,7 +173,7 @@ function HRDashboard() {
         <div className="m-8 bg-gradient-to-r from-blue-900 to-blue-700 rounded-xl p-8 text-white shadow-lg">
 
           <h2 className="text-3xl font-bold">
-            Welcome to DRDO Internship Management System 
+            Welcome to DRDO Internship Management System
           </h2>
 
           <p className="mt-3 text-blue-100">

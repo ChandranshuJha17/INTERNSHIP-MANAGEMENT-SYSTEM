@@ -37,6 +37,12 @@ function Sidebar() {
           <FaHome />
           Dashboard
         </li>
+        <Link to="/interns">
+  <li className="flex items-center gap-3 px-6 py-4 cursor-pointer hover:bg-blue-800 transition">
+    <FaTable />
+    Intern List
+  </li>
+</Link>
 
         <li className="flex items-center gap-3 px-6 py-4 hover:bg-blue-800 cursor-pointer transition">
           <FaUserPlus />
@@ -47,6 +53,13 @@ function Sidebar() {
           <FaUserTie />
           Assign Mentor
         </li>
+<Link to="/mentor">
+  <li className="flex items-center gap-3 px-6 py-4 hover:bg-blue-800 cursor-pointer transition">
+    <FaUsers />
+    Mentor Dashboard
+  </li>
+</Link>
+      
 
         <li className="flex items-center gap-3 px-6 py-4 hover:bg-blue-800 cursor-pointer transition">
           <FaSpinner />
