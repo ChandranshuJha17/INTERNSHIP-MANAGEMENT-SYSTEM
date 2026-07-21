@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  HR
+  MENTOR
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  name     String
+  email    String @unique
+  password String
+  role     Role
+
+  internsAssigned Intern[] @relation("MentorInterns")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum InternshipStatus {
+  NEW
+  ASSIGNED
+  ACCEPTED
+  REJECTED
+  ONGOING
+  COMPLETED
+  CERTIFICATE_ISSUED
+}
+
+model Intern {
+  id Int @id @default(autoincrement())
+
+  name  String
+  email String @unique
+  phone String
+
+  college  String
+  branch   String
+  duration String
+
+  projectTitle String?
+
+  attendance Int @default(0)
+
+  reportSubmitted Boolean @default(false)
+
+  mentorRemarks String?
+
+  hrRemarks String?
+
+  rejectedReason String?
+
+  acceptedAt DateTime?
+
+  completedAt DateTime?
+
+  rejectedAt DateTime?
+
+  rejectedBy Int?
+
+  certificateIssuedAt DateTime?
+
+  status InternshipStatus @default(NEW)
+
+  mentorId Int?
+
+  mentor User? @relation("MentorInterns", fields: [mentorId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+}
