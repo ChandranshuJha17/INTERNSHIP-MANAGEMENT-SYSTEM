@@ -1,22 +1,31 @@
 import { Link } from "react-router-dom";
 
-function Ongoing() {
-  const interns = [
-    {
-      id: 1,
-      name: "Rahul Sharma",
-      mentor: "Dr. Sharma",
-      project: "AI Chatbot",
-      status: "Ongoing",
-    },
-    {
-      id: 2,
-      name: "Priya Singh",
-      mentor: "Dr. Gupta",
-      project: "Cyber Security",
-      status: "Ongoing",
-    },
-  ];
+function Ongoing({ interns, setInterns }) {
+
+  const ongoingInterns = interns.filter(
+    (intern) => intern.status === "Ongoing"
+  );
+
+  const completeIntern = (id) => {
+
+    const updatedInterns = interns.map((intern) => {
+
+      if (intern.id === id) {
+        return {
+          ...intern,
+          status: "Completed",
+        };
+      }
+
+      return intern;
+
+    });
+
+    setInterns(updatedInterns);
+
+    alert("Intern Completed Successfully");
+
+  };
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">
@@ -41,46 +50,71 @@ function Ongoing() {
         <thead className="bg-blue-900 text-white">
 
           <tr>
+
             <th className="p-4">ID</th>
             <th>Name</th>
+            <th>Domain</th>
             <th>Mentor</th>
-            <th>Project</th>
-            <th>Status</th>
             <th>Action</th>
+
           </tr>
 
         </thead>
 
         <tbody>
 
-          {interns.map((intern) => (
+          {ongoingInterns.length === 0 ? (
 
-            <tr
-              key={intern.id}
-              className="border-b text-center hover:bg-gray-50"
-            >
+            <tr>
 
-              <td className="p-4">{intern.id}</td>
-              <td>{intern.name}</td>
-              <td>{intern.mentor}</td>
-              <td>{intern.project}</td>
-              <td>{intern.status}</td>
-
-              <td>
-
-                <button className="bg-green-700 text-white px-4 py-2 rounded mr-2">
-                  Complete
-                </button>
-
-                <button className="bg-blue-700 text-white px-4 py-2 rounded">
-                  View
-                </button>
-
+              <td
+                colSpan="5"
+                className="text-center p-8 text-gray-500"
+              >
+                No Ongoing Interns
               </td>
 
             </tr>
 
-          ))}
+          ) : (
+
+            ongoingInterns.map((intern) => (
+
+              <tr
+                key={intern.id}
+                className="border-b text-center"
+              >
+
+                <td className="p-4">{intern.id}</td>
+
+                <td>{intern.name}</td>
+
+                <td>{intern.domain}</td>
+
+                <td>{intern.mentor}</td>
+
+                <td>
+
+                  <button
+                    onClick={() => completeIntern(intern.id)}
+                    className="bg-green-700 text-white px-5 py-2 rounded mr-3"
+                  >
+                    Complete
+                  </button>
+
+                  <button
+                    className="bg-blue-700 text-white px-5 py-2 rounded"
+                  >
+                    View
+                  </button>
+
+                </td>
+
+              </tr>
+
+            ))
+
+          )}
 
         </tbody>
 

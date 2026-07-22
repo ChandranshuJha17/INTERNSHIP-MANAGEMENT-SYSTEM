@@ -1,36 +1,10 @@
 import { useState } from "react";
 
-function InternList() {
-
-  const interns = [
-    {
-      id: 1,
-      name: "Rahul Sharma",
-      college: "IIT Delhi",
-      domain: "AI-DS",
-      status: "Pending",
-    },
-    {
-      id: 2,
-      name: "Priya Singh",
-      college: "NSUT",
-      domain: "ECE",
-      status: "Accepted",
-    },
-    {
-      id: 3,
-      name: "Aman Verma",
-      college: "DTU",
-      domain: "CHEMICAL",
-      status: "Rejected",
-    },
-  ];
-
+function InternList({ interns, setInterns }) {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("All");
 
   const filtered = interns.filter((item) => {
-
     const nameMatch = item.name
       .toLowerCase()
       .includes(search.toLowerCase());
@@ -65,7 +39,8 @@ function InternList() {
         >
           <option>All</option>
           <option>Pending</option>
-          <option>Accepted</option>
+          <option>Ongoing</option>
+          <option>Completed</option>
           <option>Rejected</option>
         </select>
 
@@ -76,19 +51,12 @@ function InternList() {
         <thead className="bg-blue-900 text-white">
 
           <tr>
-
             <th className="p-3">ID</th>
-
             <th>Name</th>
-
             <th>College</th>
-
             <th>Domain</th>
-
             <th>Status</th>
-
             <th>Action</th>
-
           </tr>
 
         </thead>

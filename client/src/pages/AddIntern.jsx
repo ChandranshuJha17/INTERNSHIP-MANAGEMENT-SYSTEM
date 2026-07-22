@@ -1,24 +1,85 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-function AddIntern() {
+
+function AddIntern({ interns, setInterns }) {
+  const [formData, setFormData] = useState({
+    name: "",
+    college: "",
+    domain: "",
+    resumeStatus: "Qualified",
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (
+      formData.name === "" ||
+      formData.college === "" ||
+      formData.domain === ""
+    ) {
+      alert("Please fill all required fields");
+      return;
+    }
+
+    const newIntern = {
+      id: interns.length + 1,
+      name: formData.name,
+      college: formData.college,
+      domain: formData.domain,
+      mentor: "",
+      status:
+        formData.resumeStatus === "Not Qualified"
+          ? "Rejected"
+          : "Pending",
+
+      reason:
+        formData.resumeStatus === "Not Qualified"
+          ? "Resume Not Qualified"
+          : "",
+
+      remarks:
+        formData.resumeStatus === "Not Qualified"
+          ? "Resume does not meet DRDO internship eligibility."
+          : "",
+
+      certificateIssued: false,
+    };
+
+    setInterns([...interns, newIntern]);
+
+    alert("Intern Added Successfully");
+
+    setFormData({
+      name: "",
+      college: "",
+      domain: "",
+      resumeStatus: "Qualified",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-gray-100 p-8">
 
-      <h1 className="text-3xl font-bold text-gray-800 mb-8">
-        Add New Intern
-      </h1>
-<div className="mb-6">
-  <Link
-    to="/hr"
-    className="bg-blue-900 text-white px-5 py-2 rounded-lg hover:bg-blue-800 transition"
-  >
-    ← Back to Dashboard
-  </Link>
-</div>
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-3xl font-bold">
+          Add New Intern
+        </h1>
+
+        <Link
+          to="/hr"
+          className="bg-blue-900 text-white px-5 py-2 rounded-lg"
+        >
+          Back
+        </Link>
+      </div>
+
       <div className="bg-white rounded-xl shadow-lg p-8">
 
-        <form className="grid grid-cols-2 gap-6">
+        <form
+          onSubmit={handleSubmit}
+          className="grid grid-cols-2 gap-6"
+        >
 
-          {/* Full Name */}
           <div>
             <label className="block font-semibold mb-2">
               Full Name
@@ -26,38 +87,17 @@ function AddIntern() {
 
             <input
               type="text"
-              placeholder="Enter full name"
-              className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 outline-none"
+              value={formData.name}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  name: e.target.value,
+                })
+              }
+              className="w-full border rounded-lg px-4 py-3"
             />
           </div>
 
-          {/* Email */}
-          <div>
-            <label className="block font-semibold mb-2">
-              Email
-            </label>
-
-            <input
-              type="email"
-              placeholder="Enter email"
-              className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 outline-none"
-            />
-          </div>
-
-          {/* Mobile */}
-          <div>
-            <label className="block font-semibold mb-2">
-              Mobile Number
-            </label>
-
-            <input
-              type="text"
-              placeholder="Enter mobile number"
-              className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 outline-none"
-            />
-          </div>
-
-          {/* College */}
           <div>
             <label className="block font-semibold mb-2">
               College
@@ -65,51 +105,17 @@ function AddIntern() {
 
             <input
               type="text"
-              placeholder="College name"
-              className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 outline-none"
+              value={formData.college}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  college: e.target.value,
+                })
+              }
+              className="w-full border rounded-lg px-4 py-3"
             />
           </div>
 
-          {/* University */}
-          <div>
-            <label className="block font-semibold mb-2">
-              University
-            </label>
-
-            <input
-              type="text"
-              placeholder="University"
-              className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 outline-none"
-            />
-          </div>
-
-          {/* Department */}
-          <div>
-            <label className="block font-semibold mb-2">
-              Department
-            </label>
-
-            <input
-              type="text"
-              placeholder="Department"
-              className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 outline-none"
-            />
-          </div>
-
-          {/* Mentor */}
-          <div>
-            <label className="block font-semibold mb-2">
-              Mentor
-            </label>
-
-            <input
-              type="text"
-              placeholder="Mentor Name"
-              className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 outline-none"
-            />
-          </div>
-
-          {/* Internship Domain */}
           <div>
             <label className="block font-semibold mb-2">
               Internship Domain
@@ -117,100 +123,78 @@ function AddIntern() {
 
             <input
               type="text"
-              placeholder="AI / ML / Cyber Security"
-              className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 outline-none"
-            />
-          </div>
-
-          {/* Start Date */}
-          <div>
-            <label className="block font-semibold mb-2">
-              Start Date
-            </label>
-
-            <input
-              type="date"
+              value={formData.domain}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  domain: e.target.value,
+                })
+              }
               className="w-full border rounded-lg px-4 py-3"
             />
           </div>
 
-          {/* End Date */}
           <div>
             <label className="block font-semibold mb-2">
-              End Date
+              Resume Screening
             </label>
 
-            <input
-              type="date"
+            <select
+              value={formData.resumeStatus}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  resumeStatus: e.target.value,
+                })
+              }
               className="w-full border rounded-lg px-4 py-3"
-            />
-          </div>
+            >
+              <option value="Qualified">
+                Qualified
+              </option>
 
-          {/* Duration */}
-          <div>
-            <label className="block font-semibold mb-2">
-              Duration
-            </label>
-
-            <select className="w-full border rounded-lg px-4 py-3">
-              <option>1 Month</option>
-              <option>2 Months</option>
-              <option>3 Months</option>
-              <option>6 Months</option>
+              <option value="Not Qualified">
+                Not Qualified
+              </option>
             </select>
           </div>
 
-          {/* Status */}
           <div>
             <label className="block font-semibold mb-2">
               Status
             </label>
 
-            <select className="w-full border rounded-lg px-4 py-3">
-              <option>Pending</option>
-              <option>Accepted</option>
-              <option>Rejected</option>
-              <option>Completed</option>
-            </select>
-          </div>
-
-          {/* Offer Letter */}
-          <div>
-            <label className="block font-semibold mb-2">
-              Offer Letter (PDF)
-            </label>
-
             <input
-              type="file"
-              className="w-full border rounded-lg px-4 py-2"
+              value={
+                formData.resumeStatus === "Not Qualified"
+                  ? "Rejected"
+                  : "Pending"
+              }
+              disabled
+              className="w-full border rounded-lg px-4 py-3 bg-gray-100"
             />
           </div>
 
-          {/* Photo */}
-          <div>
-            <label className="block font-semibold mb-2">
-              Passport Size Photo
-            </label>
-
-            <input
-              type="file"
-              className="w-full border rounded-lg px-4 py-2"
-            />
-          </div>
-
-          {/* Buttons */}
-          <div className="col-span-2 flex gap-4 mt-4">
+          <div className="col-span-2 flex gap-4 mt-6">
 
             <button
               type="submit"
-              className="bg-blue-900 hover:bg-blue-800 text-white px-8 py-3 rounded-lg font-semibold"
+              className="bg-blue-900 text-white px-8 py-3 rounded-lg hover:bg-blue-800"
             >
               Save Intern
             </button>
 
             <button
               type="reset"
-              className="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-lg font-semibold"
+              onClick={() =>
+                setFormData({
+                  name: "",
+                  college: "",
+                  domain: "",
+                  resumeStatus: "Qualified",
+                })
+              }
+              className="bg-gray-500 text-white px-8 py-3 rounded-lg hover:bg-gray-600"
             >
               Reset
             </button>

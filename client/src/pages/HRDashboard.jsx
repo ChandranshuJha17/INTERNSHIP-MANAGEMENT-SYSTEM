@@ -113,10 +113,10 @@ function HRDashboard() {
     <li className="hover:bg-blue-800 transition">
       <Link
         to="/rejected"
-        className="flex items-center gap-3 px-6 py-4 w-full"
-      >
-        <FaTimesCircle />
-        Rejected
+  className="flex items-center gap-3 px-6 py-4 w-full"
+>
+  <FaTimesCircle />
+  Rejected
       </Link>
     </li>
 

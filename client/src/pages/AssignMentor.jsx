@@ -1,31 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-function AssignMentor() {
+function AssignMentor({ interns, setInterns }) {
   const [showModal, setShowModal] = useState(false);
   const [selectedIntern, setSelectedIntern] = useState(null);
   const [mentor, setMentor] = useState("");
-
-  const interns = [
-    {
-      id: 1,
-      name: "Rahul Sharma",
-      domain: "AI-DS",
-      mentor: "Not Assigned",
-    },
-    {
-      id: 2,
-      name: "Priya Singh",
-      domain: "ECE",
-      mentor: "Not Assigned",
-    },
-    {
-      id: 3,
-      name: "Aman Verma",
-      domain: "CHEMICAL",
-      mentor: "Not Assigned",
-    },
-  ];
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">
@@ -49,6 +28,7 @@ function AssignMentor() {
             <th>Name</th>
             <th>Domain</th>
             <th>Current Mentor</th>
+            <th>Status</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -62,9 +42,16 @@ function AssignMentor() {
               className="border-b text-center hover:bg-gray-50"
             >
               <td className="p-4">{intern.id}</td>
+
               <td>{intern.name}</td>
+
               <td>{intern.domain}</td>
-              <td>{intern.mentor}</td>
+
+              <td>
+                {intern.mentor === "" ? "Not Assigned" : intern.mentor}
+              </td>
+
+              <td>{intern.status}</td>
 
               <td>
 
@@ -131,15 +118,35 @@ function AssignMentor() {
 
               <button
                 onClick={() => {
-                  if (!mentor) {
+
+                  if (mentor === "") {
                     alert("Please select a mentor");
                     return;
                   }
 
-                  alert(`${selectedIntern.name} assigned to ${mentor}`);
+                  const updatedInterns = interns.map((item) => {
+
+                    if (item.id === selectedIntern.id) {
+                      return {
+                        ...item,
+                        mentor: mentor,
+                        status: "Ongoing",
+                      };
+                    }
+
+                    return item;
+
+                  });
+
+                  setInterns(updatedInterns);
+
+                  alert(
+                    `${selectedIntern.name} assigned to ${mentor}`
+                  );
 
                   setShowModal(false);
                   setMentor("");
+
                 }}
                 className="bg-green-700 text-white px-5 py-2 rounded"
               >
